@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pre-Summit Funnel Strategy — Mindvalley</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0e0c14;
+    --ink2: #1c1828;
+    --gold: #c9a96e;
+    --gold-light: #e8d5a8;
+    --violet: #7c5cbf;
+    --violet-light: #a689d8;
+    --teal: #3aafa9;
+    --coral: #d4614a;
+    --cream: #f7f4ee;
+    --muted: #8e8a9e;
+    --border: rgba(201,169,110,0.2);
+    --font-display: 'Cormorant Garamond', serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink);
+    color: #e8e4f0;
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    cursor: default;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 48px;
+    background: rgba(14,12,20,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-brand {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .nav-links {
+    display: flex; gap: 32px; list-style: none;
+  }
+  .nav-links a {
+    font-size: 12px; font-weight: 500; letter-spacing: 0.08em;
+    color: var(--muted); text-decoration: none; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+
+  /* SECTIONS */
+  section {
+    min-height: 100vh;
+    padding: 120px 48px 80px;
+    display: flex; flex-direction: column; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  section + section { border-top: 1px solid var(--border); }
+
+  .container { max-width: 1200px; margin: 0 auto; width: 100%; }
+
+  /* DECORATIVE ORBS */
+  .orb {
+    position: absolute; border-radius: 50%;
+    pointer-events: none; filter: blur(80px);
+  }
+
+  /* EYEBROW */
+  .eyebrow {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .eyebrow::before {
+    content: ''; display: block;
+    width: 32px; height: 1px; background: var(--gold);
+  }
+
+  /* ─── SLIDE 1: COVER ─── */
+  #cover {
+    background: var(--ink);
+    justify-content: center;
+  }
+  #cover .orb1 {
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(124,92,191,0.18) 0%, transparent 70%);
+    right: -200px; top: -150px;
+  }
+  #cover .orb2 {
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(58,175,169,0.10) 0%, transparent 70%);
+    left: -100px; bottom: 0;
+  }
+  .cover-grid {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 80px; align-items: center;
+  }
+  .cover-headline {
+    font-family: var(--font-display);
+    font-size: clamp(56px, 7vw, 96px);
+    font-weight: 300;
+    line-height: 1.0;
+    color: #f0eafa;
+    margin-bottom: 32px;
+  }
+  .cover-headline em {
+    font-style: italic; color: var(--gold);
+  }
+  .cover-sub {
+    font-size: 17px; font-weight: 300;
+    color: var(--muted); line-height: 1.7;
+    margin-bottom: 40px; max-width: 500px;
+  }
+  .pill-row {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 48px;
+  }
+  .pill {
+    font-size: 12px; font-weight: 500; letter-spacing: 0.05em;
+    padding: 6px 16px; border-radius: 100px;
+    border: 1px solid var(--border);
+    color: var(--gold-light);
+    background: rgba(201,169,110,0.06);
+  }
+  .stats-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  }
+  .stat-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 20px;
+  }
+  .stat-value {
+    font-family: var(--font-display);
+    font-size: 48px; font-weight: 600;
+    color: var(--gold); line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-label {
+    font-size: 12px; font-weight: 400;
+    color: var(--muted); line-height: 1.5;
+  }
+
+  /* ─── SLIDE 2: THE PROBLEM ─── */
+  #problem { background: var(--ink2); }
+  #problem .orb1 {
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(212,97,74,0.10) 0%, transparent 70%);
+    right: -100px; top: 50%;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 300; line-height: 1.1;
+    color: #f0eafa; margin-bottom: 16px;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+  .section-intro {
+    font-size: 17px; font-weight: 300; color: var(--muted);
+    max-width: 620px; margin-bottom: 56px; line-height: 1.75;
+  }
+  .persona-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 20px; padding: 40px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 48px;
+    margin-bottom: 48px;
+  }
+  .persona-label {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--teal);
+    margin-bottom: 16px;
+  }
+  .persona-quote {
+    font-family: var(--font-display);
+    font-size: 26px; font-style: italic; font-weight: 300;
+    color: #f0eafa; line-height: 1.45;
+  }
+  .data-row {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+  }
+  .data-item {
+    padding: 24px;
+    border-radius: 14px;
+    border-left: 3px solid var(--coral);
+    background: rgba(212,97,74,0.06);
+  }
+  .data-item.teal { border-color: var(--teal); background: rgba(58,175,169,0.06); }
+  .data-item.violet { border-color: var(--violet-light); background: rgba(124,92,191,0.06); }
+  .data-pct {
+    font-family: var(--font-display);
+    font-size: 40px; font-weight: 600;
+    color: var(--coral); line-height: 1; margin-bottom: 8px;
+  }
+  .data-item.teal .data-pct { color: var(--teal); }
+  .data-item.violet .data-pct { color: var(--violet-light); }
+  .data-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  /* ─── SLIDE 3: FUNNEL ─── */
+  #funnel { background: var(--ink); }
+  #funnel .orb1 {
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(124,92,191,0.12) 0%, transparent 70%);
+    left: 50%; top: 50%; transform: translate(-50%,-50%);
+  }
+  .funnel-steps {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 2px; margin: 56px 0; position: relative;
+  }
+  .funnel-connector {
+    position: absolute; top: 64px; left: 0; right: 0;
+    height: 1px; background: linear-gradient(90deg, transparent, var(--gold) 20%, var(--gold) 80%, transparent);
+    opacity: 0.3; pointer-events: none;
+  }
+  .step-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 20px; padding: 32px 24px;
+    position: relative; transition: border-color 0.3s;
+  }
+  .step-card:hover { border-color: rgba(201,169,110,0.5); }
+  .step-number {
+    font-family: var(--font-display);
+    font-size: 60px; font-weight: 300;
+    color: rgba(201,169,110,0.15);
+    line-height: 1; margin-bottom: 16px;
+  }
+  .step-badge {
+    display: inline-block;
+    font-size: 10px; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; padding: 4px 12px;
+    border-radius: 100px; margin-bottom: 16px;
+  }
+  .badge-free { background: rgba(58,175,169,0.15); color: var(--teal); border: 1px solid rgba(58,175,169,0.3); }
+  .badge-paid { background: rgba(201,169,110,0.12); color: var(--gold); border: 1px solid rgba(201,169,110,0.3); }
+  .badge-app { background: rgba(124,92,191,0.15); color: var(--violet-light); border: 1px solid rgba(124,92,191,0.3); }
+  .badge-summit { background: rgba(212,97,74,0.15); color: #e8855a; border: 1px solid rgba(212,97,74,0.3); }
+  .step-title {
+    font-size: 18px; font-weight: 500;
+    color: #f0eafa; margin-bottom: 10px;
+  }
+  .step-desc {
+    font-size: 13px; font-weight: 300; color: var(--muted); line-height: 1.65;
+    margin-bottom: 20px;
+  }
+  .step-job {
+    font-size: 12px; font-weight: 500;
+    color: var(--gold-light); font-style: italic;
+    border-top: 1px solid var(--border); padding-top: 16px;
+  }
+  .funnel-note {
+    background: rgba(201,169,110,0.06);
+    border: 1px solid var(--border);
+    border-radius: 14px; padding: 24px 28px;
+    display: flex; gap: 20px; align-items: flex-start;
+  }
+  .note-accent {
+    width: 3px; background: var(--gold);
+    border-radius: 2px; flex-shrink: 0; align-self: stretch;
+  }
+  .note-text { font-size: 14px; font-weight: 300; color: var(--muted); line-height: 1.75; }
+  .note-text strong { color: var(--gold-light); font-weight: 500; }
+
+  /* ─── SLIDE 4: BLOCKERS ─── */
+  #blockers { background: var(--ink2); }
+  .blockers-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+    margin-top: 56px;
+  }
+  .blocker-card {
+    border-radius: 18px; padding: 28px;
+    border: 1px solid rgba(255,255,255,0.07);
+    background: rgba(255,255,255,0.025);
+    position: relative; overflow: hidden;
+  }
+  .blocker-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--coral), transparent);
+  }
+  .blocker-pct {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--coral); margin-bottom: 12px;
+  }
+  .blocker-belief {
+    font-family: var(--font-display);
+    font-size: 19px; font-style: italic; font-weight: 300;
+    color: #f0eafa; line-height: 1.45; margin-bottom: 20px;
+  }
+  .shift-label {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--teal);
+    margin-bottom: 8px;
+  }
+  .shift-text {
+    font-size: 13px; font-weight: 300; color: #a8c4c2; line-height: 1.6;
+  }
+
+  /* ─── SLIDE 5: THE $49 PRODUCT ─── */
+  #product { background: var(--ink); }
+  #product .orb1 {
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(201,169,110,0.10) 0%, transparent 70%);
+    right: 0; bottom: 0;
+  }
+  .product-layout {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 64px;
+    align-items: start; margin-top: 56px;
+  }
+  .product-frame {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 24px; padding: 40px;
+  }
+  .product-price {
+    font-family: var(--font-display);
+    font-size: 72px; font-weight: 300;
+    color: var(--gold); line-height: 1;
+    margin-bottom: 8px;
+  }
+  .product-name {
+    font-size: 22px; font-weight: 500;
+    color: #f0eafa; margin-bottom: 24px;
+  }
+  .product-items { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+  .product-item {
+    display: flex; gap: 14px; align-items: flex-start;
+  }
+  .item-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold); flex-shrink: 0; margin-top: 7px;
+  }
+  .item-text { font-size: 14px; font-weight: 300; color: var(--muted); line-height: 1.6; }
+  .item-text strong { color: #d8d0f0; font-weight: 500; }
+  .rules-list { display: flex; flex-direction: column; gap: 24px; }
+  .rule-item {
+    display: flex; gap: 20px; align-items: flex-start;
+    padding-bottom: 24px; border-bottom: 1px solid var(--border);
+  }
+  .rule-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .rule-number {
+    font-family: var(--font-display);
+    font-size: 32px; font-weight: 300; color: var(--border);
+    line-height: 1; flex-shrink: 0; width: 36px;
+  }
+  .rule-content {}
+  .rule-title { font-size: 15px; font-weight: 500; color: #f0eafa; margin-bottom: 6px; }
+  .rule-desc { font-size: 13px; font-weight: 300; color: var(--muted); line-height: 1.65; }
+
+  /* ─── SLIDE 6: TEST PLAN ─── */
+  #test { background: var(--ink2); }
+  .test-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 56px;
+  }
+  .test-block {
+    background: rgba(255,255,255,0.025);
+    border: 1px solid var(--border);
+    border-radius: 20px; padding: 32px;
+  }
+  .test-block-title {
+    font-size: 13px; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--violet-light);
+    margin-bottom: 24px; display: flex; align-items: center; gap: 10px;
+  }
+  .test-block-title::after {
+    content: ''; flex: 1; height: 1px;
+    background: var(--border);
+  }
+  .metric-list { display: flex; flex-direction: column; gap: 14px; }
+  .metric-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-size: 13px;
+  }
+  .metric-row:last-child { border-bottom: none; }
+  .metric-name { color: var(--muted); font-weight: 300; }
+  .metric-target {
+    font-weight: 500; color: var(--teal);
+    font-size: 12px; letter-spacing: 0.05em;
+  }
+  .belief-arc {
+    display: flex; flex-direction: column; gap: 0;
+  }
+  .arc-step {
+    display: flex; gap: 16px; align-items: flex-start;
+  }
+  .arc-line-wrap {
+    display: flex; flex-direction: column; align-items: center; flex-shrink: 0;
+  }
+  .arc-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--border); border: 2px solid var(--muted);
+    flex-shrink: 0;
+  }
+  .arc-dot.active { background: var(--gold); border-color: var(--gold); }
+  .arc-line { width: 1px; flex: 1; min-height: 24px; background: var(--border); }
+  .arc-label {
+    padding: 10px 0;
+    font-size: 13px; font-weight: 300; color: var(--muted); line-height: 1.5;
+    font-style: italic; flex: 1;
+  }
+  .arc-label.active { color: #d8d0f0; }
+
+  /* ─── SLIDE 7: RECOMMENDATION ─── */
+  #recommendation { background: var(--ink); min-height: auto; padding: 100px 48px; }
+  #recommendation .orb1 {
+    width: 800px; height: 800px;
+    background: radial-gradient(circle, rgba(124,92,191,0.14) 0%, transparent 70%);
+    left: 50%; top: 50%; transform: translate(-50%,-50%);
+  }
+  .rec-inner {
+    max-width: 760px; margin: 0 auto; text-align: center;
+    position: relative; z-index: 1;
+  }
+  .rec-headline {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 5vw, 60px);
+    font-weight: 300; line-height: 1.15;
+    color: #f0eafa; margin-bottom: 24px;
+  }
+  .rec-headline em { font-style: italic; color: var(--gold); }
+  .rec-body {
+    font-size: 16px; font-weight: 300; color: var(--muted); line-height: 1.8;
+    margin-bottom: 48px;
+  }
+  .rec-actions {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+  }
+  .btn-primary {
+    padding: 14px 32px; border-radius: 100px;
+    background: var(--gold); color: var(--ink);
+    font-size: 13px; font-weight: 500; letter-spacing: 0.06em;
+    text-transform: uppercase; border: none; cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .btn-primary:hover { opacity: 0.85; }
+  .btn-secondary {
+    padding: 14px 32px; border-radius: 100px;
+    background: transparent; color: var(--gold-light);
+    font-size: 13px; font-weight: 500; letter-spacing: 0.06em;
+    text-transform: uppercase; border: 1px solid var(--border); cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--gold); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 48px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-brand {
+    font-family: var(--font-display);
+    font-size: 13px; letter-spacing: 0.1em;
+    color: var(--muted); text-transform: uppercase;
+  }
+  .footer-note { font-size: 12px; color: rgba(142,138,158,0.5); }
+
+  /* FADE-IN ANIMATION */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp 0.7s ease both; }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.22s; }
+  .delay-3 { animation-delay: 0.34s; }
+  .delay-4 { animation-delay: 0.46s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Mindvalley · Growth</div>
+  <ul class="nav-links">
+    <li><a href="#problem">Context</a></li>
+    <li><a href="#funnel">Funnel</a></li>
+    <li><a href="#blockers">Blockers</a></li>
+    <li><a href="#product">Product</a></li>
+    <li><a href="#test">Test Plan</a></li>
+  </ul>
+</nav>
+
+<!-- ─── COVER ─── -->
+<section id="cover">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="container">
+    <div class="cover-grid">
+      <div>
+        <div class="eyebrow fade-up">Pre-Summit Strategy Proposal</div>
+        <h1 class="cover-headline fade-up delay-1">
+          Arrive <em>already</em><br>believing.
+        </h1>
+        <p class="cover-sub fade-up delay-2">
+          A proposed warm-up funnel to shift identity, build trust in Regan, and remove the six core objections — before Day 1 of the summit.
+        </p>
+        <div class="pill-row fade-up delay-3">
+          <span class="pill">Quiz</span>
+          <span class="pill">→</span>
+          <span class="pill">Activation</span>
+          <span class="pill">→</span>
+          <span class="pill">7-Day Meditation</span>
+          <span class="pill">→</span>
+          <span class="pill">Summit</span>
+        </div>
+      </div>
+      <div class="stats-grid fade-up delay-3">
+        <div class="stat-card">
+          <div class="stat-value">94%</div>
+          <div class="stat-label">of audience wants wealth above all else</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">87%</div>
+          <div class="stat-label">are stuck intermediates, not beginners</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">72%</div>
+          <div class="stat-label">have no consistent daily practice</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">9.87</div>
+          <div class="stat-label">Regan's Epigenetic Alchemy — highest ever rated</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── THE PROBLEM ─── -->
+<section id="problem">
+  <div class="orb orb1"></div>
+  <div class="container">
+    <div class="eyebrow">The audience</div>
+    <h2 class="section-title">She's not a skeptic.<br>She's a <em>disappointed believer.</em></h2>
+    <p class="section-intro">Built from 361 survey responses and 5,941 lesson feedback entries. This is who registers for the summit — and what's actually in her way.</p>
+
+    <div class="persona-card">
+      <div>
+        <div class="persona-label">Primary persona</div>
+        <p class="persona-quote">"I've read the books. I do the affirmations. I visualise every morning. But the big things — the wealth, the freedom — they haven't come. Maybe I'm just not the type."</p>
+      </div>
+      <div>
+        <div class="persona-label">Who she is</div>
+        <p style="font-size:14px; color:var(--muted); line-height:1.8; font-weight:300;">
+          Female · 45–55+ · US/UK/Canada<br>
+          1–3+ years of manifesting practice<br>
+          Uses: visualisation (86%), meditation (78%), affirmations (76%)<br>
+          Has manifested small things. Wants big ones.<br><br>
+          <strong style="color:#d8d0f0; font-weight:500;">She believes it works for other people. Her private story is that she's the exception.</strong>
+        </p>
+      </div>
+    </div>
+
+    <div class="data-row">
+      <div class="data-item">
+        <div class="data-pct">33%</div>
+        <div class="data-desc">Limiting beliefs / self-worth — "I don't deserve it, it works for everyone but me"</div>
+      </div>
+      <div class="data-item teal">
+        <div class="data-pct">25%</div>
+        <div class="data-desc">Consistency — can't maintain a practice, falls off routines after starting strong</div>
+      </div>
+      <div class="data-item violet">
+        <div class="data-pct">22%</div>
+        <div class="data-desc">Doubt / "does this actually work?" — not skeptical, just exhausted from trying</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FUNNEL ─── -->
+<section id="funnel">
+  <div class="orb orb1"></div>
+  <div class="container">
+    <div class="eyebrow">The proposal</div>
+    <h2 class="section-title">Four steps.<br>One <em>identity shift.</em></h2>
+    <p class="section-intro">Not a challenge. Not a course. A single thread that moves someone from "maybe this works for me" to "I need to go deeper" — in under 10 days.</p>
+
+    <div class="funnel-steps">
+      <div class="funnel-connector"></div>
+
+      <div class="step-card">
+        <div class="step-number">01</div>
+        <span class="step-badge badge-free">Free</span>
+        <div class="step-title">Block Quiz</div>
+        <div class="step-desc">5 questions output a personal block archetype: Worthiness, Money Ceiling, Fear of Success, Can't Surrender, or Consistency. Takes 3 minutes. Feels like a mirror.</div>
+        <div class="step-job">"What is my specific block?"</div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-number">02</div>
+        <span class="step-badge badge-paid">$49</span>
+        <div class="step-title">Regan Activation</div>
+        <div class="step-desc">A 15–20 min personalised activation based on their archetype. Not information — an experience. Modelled on Epigenetic Alchemy (9.87/10). Surfaces the block, creates felt tension, ends on an open loop.</div>
+        <div class="step-job">"I can feel it. I need to clear it."</div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-number">03</div>
+        <span class="step-badge badge-app">App</span>
+        <div class="step-title">7-Day Meditation</div>
+        <div class="step-desc">A daily 10-minute integration meditation delivered through the Mindvalley app. Solidifies the micro-shift. Builds the habit. By day 7 she's done something 7 days in a row — that's an identity install.</div>
+        <div class="step-job">"I'm someone who does this work."</div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-number">04</div>
+        <span class="step-badge badge-summit">Summit</span>
+        <div class="step-title">Summit Invitation</div>
+        <div class="step-desc">CTA appears twice: immediately after the activation peaks, and again on day 7 when the habit is formed. She arrives at the summit already trusting Regan, having had a real shift, needing only the "how."</div>
+        <div class="step-job">"I need to go deeper."</div>
+      </div>
+    </div>
+
+    <div class="funnel-note">
+      <div class="note-accent"></div>
+      <div class="note-text">
+        <strong>The critical design rule:</strong> The activation must surface the block without resolving it. Regan creates the wound — the summit heals it. If she gives too much in the activation, the summit becomes optional. The meditation keeps the door open for 7 days. The summit closes it.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── BLOCKERS ─── -->
+<section id="blockers">
+  <div class="container">
+    <div class="eyebrow">Psychology map</div>
+    <h2 class="section-title">The six beliefs<br>blocking a <em>$5K yes.</em></h2>
+    <p class="section-intro">Every one of these is present in the audience before they reach the summit. The funnel pre-handles three of them. The summit handles the rest.</p>
+
+    <div class="blockers-grid">
+      <div class="blocker-card">
+        <div class="blocker-pct">33% — Blocker 1</div>
+        <div class="blocker-belief">"It works for everyone but me. I'm the exception."</div>
+        <div class="shift-label">Shift needed</div>
+        <div class="shift-text">My blocks are real — and removable. Regan just showed me mine.</div>
+      </div>
+      <div class="blocker-card">
+        <div class="blocker-pct">25% — Blocker 2</div>
+        <div class="blocker-belief">"I start strong then fall off. I can never maintain it."</div>
+        <div class="shift-label">Shift needed</div>
+        <div class="shift-text">I'm someone who has a 10-minute morning practice — I've done it 7 days straight.</div>
+      </div>
+      <div class="blocker-card">
+        <div class="blocker-pct">22% — Blocker 3</div>
+        <div class="blocker-belief">"I've tried everything. Nothing sticks for me."</div>
+        <div class="shift-label">Shift needed</div>
+        <div class="shift-text">I haven't failed at manifesting. I've been using surface tools on a root problem.</div>
+      </div>
+      <div class="blocker-card">
+        <div class="blocker-pct">17% — Blocker 4</div>
+        <div class="blocker-belief">"What if it actually works — and I lose who I am?"</div>
+        <div class="shift-label">Shift needed</div>
+        <div class="shift-text">My abundance doesn't threaten anyone. I'm safe to be seen and successful.</div>
+      </div>
+      <div class="blocker-card">
+        <div class="blocker-pct">15% — Blocker 5</div>
+        <div class="blocker-belief">"I force outcomes. I can't let go of the when and how."</div>
+        <div class="shift-label">Shift needed</div>
+        <div class="shift-text">I'm learning to receive instead of chase. I've already started.</div>
+      </div>
+      <div class="blocker-card">
+        <div class="blocker-pct">14% — Blocker 6</div>
+        <div class="blocker-belief">"Money requires hard work. Wanting more feels greedy."</div>
+        <div class="shift-label">Shift needed</div>
+        <div class="shift-text">My wealth ceiling isn't mine — it's inherited. And I just gave it back.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── $49 PRODUCT ─── -->
+<section id="product">
+  <div class="orb orb1"></div>
+  <div class="container">
+    <div class="eyebrow">The $49 product</div>
+    <h2 class="section-title">Not a course.<br>An <em>identity installation.</em></h2>
+    <p class="section-intro">Someone who pays $49 and gets a genuine micro-transformation crosses a threshold — they become the kind of person who invests in this work. That's what makes $5K feel like the next logical step.</p>
+
+    <div class="product-layout">
+      <div class="product-frame">
+        <div class="product-price">$49</div>
+        <div class="product-name">Block Identification + Activation</div>
+        <ul class="product-items">
+          <li class="product-item">
+            <div class="item-dot"></div>
+            <div class="item-text"><strong>5-question quiz</strong> outputs her personal block archetype — Worthiness, Money Ceiling, Fear of Success, Can't Surrender, or Consistency</div>
+          </li>
+          <li class="product-item">
+            <div class="item-dot"></div>
+            <div class="item-text"><strong>Personalised Regan activation</strong> (15–20 min) tailored to her archetype — experiential, not educational. One per archetype = 5 pieces of content total.</div>
+          </li>
+          <li class="product-item">
+            <div class="item-dot"></div>
+            <div class="item-text"><strong>7-day integration meditation</strong> delivered via app — one recording, daily reminder, builds the habit that installs the identity</div>
+          </li>
+          <li class="product-item">
+            <div class="item-dot"></div>
+            <div class="item-text"><strong>Summit invitation</strong> at peak emotional moment: "This is the surface layer. The summit goes to the root."</div>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="eyebrow" style="margin-bottom:28px;">Three non-negotiables</div>
+        <div class="rules-list">
+          <div class="rule-item">
+            <div class="rule-number">01</div>
+            <div class="rule-content">
+              <div class="rule-title">Name her specific block</div>
+              <div class="rule-desc">Generic doesn't convert. The quiz makes it personal. When Regan speaks directly to her archetype, the experience is "she described me perfectly" — not "this is for everyone."</div>
+            </div>
+          </div>
+          <div class="rule-item">
+            <div class="rule-number">02</div>
+            <div class="rule-content">
+              <div class="rule-title">Deliver one felt micro-shift</div>
+              <div class="rule-desc">Not information — a felt experience. Modelled on Epigenetic Alchemy (9.87): ancestral healing activation, created the highest emotional impact of any lesson in the full program.</div>
+            </div>
+          </div>
+          <div class="rule-item">
+            <div class="rule-number">03</div>
+            <div class="rule-content">
+              <div class="rule-title">Leave the root untouched</div>
+              <div class="rule-desc">The activation surfaces the block, it does not clear it. Regan ends on an open loop. The $49 product creates the problem. The summit solves it. This is the key design rule.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TEST PLAN ─── -->
+<section id="test">
+  <div class="container">
+    <div class="eyebrow">How to test this</div>
+    <h2 class="section-title">Run it as an A/B.<br><em>One summit cycle.</em></h2>
+    <p class="section-intro">Don't roll this out fully — test it. Split the next summit cohort and let the data tell the story.</p>
+
+    <div class="test-grid">
+      <div class="test-block">
+        <div class="test-block-title">Metrics to track</div>
+        <div class="metric-list">
+          <div class="metric-row">
+            <span class="metric-name">Day 1 show rate — completers vs. non-completers</span>
+            <span class="metric-target">Primary</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-name">Summit session attendance rate</span>
+            <span class="metric-target">Primary</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-name">Conversion rate by cohort ($5K offer)</span>
+            <span class="metric-target">Primary</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-name">App activation rate from meditation</span>
+            <span class="metric-target">Secondary</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-name">Meditation day 7 completion rate</span>
+            <span class="metric-target">Secondary</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-name">Email unsubscribe rate during pre-summit</span>
+            <span class="metric-target">Health</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="test-block">
+        <div class="test-block-title">Belief arc — what shifts</div>
+        <div class="belief-arc">
+          <div class="arc-step">
+            <div class="arc-line-wrap"><div class="arc-dot"></div><div class="arc-line"></div></div>
+            <div class="arc-label">"I want this to work for me but I don't know if it will."</div>
+          </div>
+          <div class="arc-step">
+            <div class="arc-line-wrap"><div class="arc-dot active"></div><div class="arc-line"></div></div>
+            <div class="arc-label active">"Regan named exactly what I've been carrying. I can feel it."</div>
+          </div>
+          <div class="arc-step">
+            <div class="arc-line-wrap"><div class="arc-dot active"></div><div class="arc-line"></div></div>
+            <div class="arc-label active">"I'm someone who does this every morning. Something is shifting."</div>
+          </div>
+          <div class="arc-step">
+            <div class="arc-line-wrap"><div class="arc-dot active"></div><div class="arc-line"></div></div>
+            <div class="arc-label active">"This works. Regan has a system. I want the full thing."</div>
+          </div>
+          <div class="arc-step">
+            <div class="arc-line-wrap"><div class="arc-dot active"></div></div>
+            <div class="arc-label active" style="font-style:normal; color:var(--gold-light); font-weight:500;">"I'm the kind of person who invests in this. The question is just when — and it's now."</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="test-block">
+        <div class="test-block-title">What to build (MVP)</div>
+        <div class="metric-list">
+          <div class="metric-row">
+            <span class="metric-name">5-question quiz with 5 archetype outputs</span>
+            <span class="metric-target" style="color:var(--gold);">Week 1</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-name">5 Regan activation recordings (one per archetype)</span>
+            <span class="metric-target" style="color:var(--gold);">Week 2–3</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-name">1 meditation recording (can be archetype-agnostic)</span>
+            <span class="metric-target" style="color:var(--gold);">Week 2</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-name">Email sequences: post-quiz, post-activation, days 1–7</span>
+            <span class="metric-target" style="color:var(--gold);">Week 3</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-name">App onboarding for 7-day meditation series</span>
+            <span class="metric-target" style="color:var(--gold);">Week 4</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="test-block">
+        <div class="test-block-title">Risks to manage</div>
+        <div class="metric-list">
+          <div class="metric-row">
+            <span class="metric-name">Regan gives too much → summit feels redundant</span>
+            <span class="metric-target" style="color:var(--coral);">Brief tightly</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-name">$49 paywall filters out a large part of the funnel</span>
+            <span class="metric-target" style="color:var(--coral);">Track volume</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-name">Email volume pre-summit causes unsubscribes</span>
+            <span class="metric-target" style="color:var(--coral);">Monitor daily</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-name">App friction reduces meditation completion</span>
+            <span class="metric-target" style="color:var(--coral);">Simplify UX</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-name">Two-step commit reduces total summit registrants</span>
+            <span class="metric-target" style="color:var(--coral);">A/B split</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── RECOMMENDATION ─── -->
+<section id="recommendation">
+  <div class="orb orb1"></div>
+  <div class="rec-inner">
+    <div class="eyebrow" style="justify-content:center;">The ask</div>
+    <h2 class="rec-headline">Run the test on<br>the <em>next summit.</em></h2>
+    <p class="rec-body">
+      This is not a full rollout. It's a controlled A/B on one cohort — quiz, activation, meditation, summit invite. Split completers vs. non-completers and measure show rate, attendance, and conversion. One cycle tells us whether the identity shift funnel moves the needle.
+    </p>
+    <div class="rec-actions">
+      <button class="btn-primary" onclick="window.print()">Export as PDF</button>
+      <button class="btn-secondary" onclick="navigator.clipboard.writeText(window.location.href)">Copy link</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">Mindvalley · Pre-Summit Funnel Proposal</div>
+  <div class="footer-note">Marisha Lakhiani, CGO · Based on 5,941 feedback responses + 361 survey responses</div>
+</footer>
+
+</body>
+</html>
